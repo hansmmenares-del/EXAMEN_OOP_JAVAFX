@@ -1,7 +1,11 @@
-module com.example {
+module cl.laboratoriodental
+{
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
-    opens com.example to javafx.fxml;
-    exports com.example;
+    opens cl.laboratoriodental.controller to javafx.fxml;
+    opens cl.laboratoriodental to javafx.fxml;
+
+    exports cl.laboratoriodental;
 }

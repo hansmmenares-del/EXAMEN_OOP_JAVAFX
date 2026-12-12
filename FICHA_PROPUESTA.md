@@ -6,7 +6,13 @@
 
 ## Nombre del negocio y descripción en tres a cinco líneas
 
-Laboratorio dental dedicado a la recepción, elaboración y distribución de trabajos solicitados por distintas clínicas dentales. Su funcionamiento contempla el retiro de trabajos desde las clínicas, su registro administrativo, la asignación a técnicos especializados, el seguimiento de los procesos de fabricación y la posterior entrega a la clínica correspondiente. Se requiere una aplicación de escritorio con una base de datos local (MySQL u Oracle) que permita administrar los trabajos, registrar sus estados, identificar a los trabajadores involucrados y calcular automáticamente los valores de los servicios realizados.
+Laboratorio dental dedicado a la recepción, elaboración y distribución de
+trabajos protésicos solicitados por distintas clínicas dentales. Su operación
+abarca el retiro de encargos desde las clínicas, el registro administrativo, la
+asignación a técnicos especializados, el seguimiento de fabricación y el
+despacho final. Necesita una aplicación de escritorio con base de datos local
+para administrar los trabajos, controlar sus estados, registrar a los
+trabajadores involucrados y calcular automáticamente el valor de cada servicio.
 
 ## Elemento principal, sus datos comunes y sus tipos, con los datos propios de cada tipo y su rango o lista de opciones (C1)
 
@@ -14,7 +20,8 @@ Laboratorio dental dedicado a la recepción, elaboración y distribución de tra
 
 Trabajo dental, representado por la clase abstracta `TrabajoDental`.
 
-Cada trabajo dental corresponde a un encargo solicitado por una clínica dental para un paciente determinado.
+Cada trabajo dental corresponde a un encargo solicitado por una clínica dental para un paciente
+determinado.
 
 **Datos comunes:**
 
@@ -33,7 +40,8 @@ Cada trabajo dental corresponde a un encargo solicitado por una clínica dental 
 
 **Tipos de trabajo:**
 
-Los trabajos se clasifican en dos tipos concretos, que heredan los datos comunes de `TrabajoDental` y tienen datos propios:
+Los trabajos se clasifican en dos tipos concretos, que heredan los datos comunes de `TrabajoDental`
+y tienen datos propios:
 
 **Prótesis fija (`ProtesisFija`):**
 
@@ -58,20 +66,25 @@ El precio se determina automáticamente mediante el método `calcularPrecio()`, 
 - Prótesis fija: **Precio = $30.000 + (cantidad de unidades × valor según material).**
 - Prótesis removible: **Precio = $35.000 + (cantidad de piezas × valor según estructura).**
 
-Los valores son ejemplos ficticios para el ejercicio académico, no tarifas reales de mercado. Los valores unitarios de cada material y estructura deberán definirse posteriormente.
-
 ## Comportamiento común y tipos que lo comparten (C3)
 
 Los dos tipos de trabajo (`ProtesisFija` y `ProtesisRemovible`) implementan una interfaz común, `Trazable`, que establece un contrato para registrar eventos del trabajo mediante el método `registrarEvento(String descripcion, LocalDateTime fecha)`.
 
 Todos los trabajos dentales comparten un ciclo operativo común, independientemente de su clasificación:
 
-1. Retiro del trabajo desde la clínica dental.
-   - Registrando la fecha.
-   - Hora.
-   - Trabajador responsable.
-2. Recepción del trabajo en el laboratorio dental, registrando su fecha y hora de llegada.
-3. Registro administrativo en secretaría, incorporando los datos del paciente, descripción, tipo de trabajo, cantidades y valor calculado.
+1. Retiro del trabajo desde la clínica dental:
+   - Registro de fecha.
+   - Registro de Hora.
+   - Registro de trabajador(es) responsable(es).
+2. Recepción del trabajo en el laboratorio dental:
+   - Registro de fecha.
+   - Regustro de hora de llegada.
+3. Registro administrativo en secretaría:
+   - Incorporacion de datos del paciente.
+   - Descripción del trabajo.
+   - Tipo de trabajo.
+   - Cantidades.
+   - Valor calculado.
 4. Asignación y ejecución del trabajo por parte de los técnicos del laboratorio.
 5. Registro de los técnicos involucrados, permitiendo un máximo de tres personas por trabajo.
 6. Finalización del trabajo y devolución a secretaría.
@@ -84,7 +97,7 @@ Los trabajos pueden requerir diferentes procesos de fabricación, entre ellos:
 - Utilización de horno.
 - Impresión 3D y terminación
 
-La selección de estos procesos dependerá de las características de cada trabajo. Los procesos de fabricación se modelan como actividades asociadas a los trabajos, no como tipos de trabajo.
+La selección de estos procesos dependerá de las características de cada trabajo.
 
 ## Entidad relacionada y sus datos (C4)
 
