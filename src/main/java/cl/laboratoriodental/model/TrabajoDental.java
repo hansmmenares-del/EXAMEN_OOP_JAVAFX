@@ -217,6 +217,29 @@ public abstract class TrabajoDental implements Trazable
         tecnicos.add(tecnico);
     }
 
+
+
+
+    public void quitarTecnico(Trabajador tecnico)
+    {
+        if (estado.ordinal() > EstadoTrabajo.REGISTRADO.ordinal()) {
+            throw new IllegalStateException(
+                "Los técnicos solo pueden modificarse antes de iniciar el proceso."
+            );
+        }
+        if (tecnico == null) {
+            throw new IllegalArgumentException("Debe seleccionar un técnico.");
+        }
+        for (int i = 0; i < tecnicos.size(); i++) {
+            if (tecnicos.get(i).getId() == tecnico.getId()) {
+                tecnicos.remove(i);
+                return;
+            }
+        }
+        throw new IllegalArgumentException("El técnico no está asignado a este trabajo.");
+    }
+
+
     public void agregarActividad(ActividadTrabajo actividad)
     {
         if (actividad == null) {

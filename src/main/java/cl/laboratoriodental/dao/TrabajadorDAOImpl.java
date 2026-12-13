@@ -1,43 +1,33 @@
 package cl.laboratoriodental.dao;
 
-import cl.laboratoriodental.config.ConexionBD;
 import cl.laboratoriodental.model.Trabajador;
+import cl.laboratoriodental.config.ConexionBD;
 import cl.laboratoriodental.model.constants.FuncionTrabajador;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
+import java.sql.ResultSet;
+import java.sql.Connection;
+import java.util.ArrayList;
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
 
 public class TrabajadorDAOImpl implements TrabajadorDAO {
 
-    private static final String SQL_OBTENER_TODOS =
-        "SELECT id, nombre_completo, funcion FROM trabajador";
+    private static final String SQL_OBTENER_TODOS = "SELECT id, nombre_completo, funcion FROM trabajador";
+    private static final String SQL_OBTENER_POR_ID = "SELECT id, nombre_completo, funcion FROM trabajador WHERE id = ?";
+    
+    private static final String SQL_INSERTAR = "INSERT INTO trabajador (id, nombre_completo, funcion) VALUES (?, ?, ?)";
+    private static final String SQL_ACTUALIZAR = "UPDATE trabajador SET nombre_completo = ?, funcion = ? WHERE id = ?";
+    private static final String SQL_ELIMINAR = "DELETE FROM trabajador WHERE id = ?";
 
-    private static final String SQL_OBTENER_POR_ID =
-        "SELECT id, nombre_completo, funcion FROM trabajador WHERE id = ?";
-
-    private static final String SQL_INSERTAR =
-        "INSERT INTO trabajador (id, nombre_completo, funcion) VALUES (?, ?, ?)";
-
-    private static final String SQL_ACTUALIZAR =
-        "UPDATE trabajador SET nombre_completo = ?, funcion = ? WHERE id = ?";
-
-    private static final String SQL_ELIMINAR =
-        "DELETE FROM trabajador WHERE id = ?";
-
-    @Override
-    public List<Trabajador> obtenerTodos() throws PersistenciaException {
+    @Override public List<Trabajador> obtenerTodos() throws PersistenciaException {
         List<Trabajador> trabajadores = new ArrayList<>();
-
-        try (
-            Connection conexion = ConexionBD.getConnection();
+        try (Connection conexion = ConexionBD.getConnection();
             PreparedStatement ps = conexion.prepareStatement(SQL_OBTENER_TODOS);
-            ResultSet rs = ps.executeQuery()
-        ) {
-            while (rs.next()) {
+            ResultSet rs = ps.executeQuery())
+        {
+            while (rs.next())
+            {
                 trabajadores.add(new Trabajador(
                     rs.getInt("id"),
                     rs.getString("nombre_completo"),
@@ -50,14 +40,13 @@ public class TrabajadorDAOImpl implements TrabajadorDAO {
         }
     }
 
-    @Override
-    public Trabajador obtenerPorId(int id) throws PersistenciaException {
-        try (
-            Connection conexion = ConexionBD.getConnection();
-            PreparedStatement ps = conexion.prepareStatement(SQL_OBTENER_POR_ID)
-        ) {
+    @Override public Trabajador obtenerPorId(int id) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+            PreparedStatement ps = conexion.prepareStatement(SQL_OBTENER_POR_ID))
+        {
             ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery())
+            {
                 if (!rs.next()) {
                     return null;
                 }
@@ -73,11 +62,11 @@ public class TrabajadorDAOImpl implements TrabajadorDAO {
     }
 
     @Override
-    public void insertar(Trabajador trabajador) throws PersistenciaException {
-        try (
-            Connection conexion = ConexionBD.getConnection();
-            PreparedStatement ps = conexion.prepareStatement(SQL_INSERTAR)
-        ) {
+    public void insertar(Trabajador trabajador) throws PersistenciaException
+    {
+        try (Connection conexion = ConexionBD.getConnection();
+            PreparedStatement ps = conexion.prepareStatement(SQL_INSERTAR))
+        {
             ps.setInt(1, trabajador.getId());
             ps.setString(2, trabajador.getNombreCompleto());
             ps.setString(3, trabajador.getFuncion().name());
@@ -87,12 +76,10 @@ public class TrabajadorDAOImpl implements TrabajadorDAO {
         }
     }
 
-    @Override
-    public void actualizar(Trabajador trabajador) throws PersistenciaException {
-        try (
-            Connection conexion = ConexionBD.getConnection();
-            PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR)
-        ) {
+    @Override public void actualizar(Trabajador trabajador) throws PersistenciaException {
+        try (Connection conexion = ConexionBD.getConnection();
+            PreparedStatement ps = conexion.prepareStatement(SQL_ACTUALIZAR))
+        {
             ps.setString(1, trabajador.getNombreCompleto());
             ps.setString(2, trabajador.getFuncion().name());
             ps.setInt(3, trabajador.getId());
@@ -102,12 +89,11 @@ public class TrabajadorDAOImpl implements TrabajadorDAO {
         }
     }
 
-    @Override
-    public void eliminar(int id) throws PersistenciaException {
-        try (
-            Connection conexion = ConexionBD.getConnection();
-            PreparedStatement ps = conexion.prepareStatement(SQL_ELIMINAR)
-        ) {
+    @Override public void eliminar(int id) throws PersistenciaException
+    {
+        try (Connection conexion = ConexionBD.getConnection();
+            PreparedStatement ps = conexion.prepareStatement(SQL_ELIMINAR))
+        {
             ps.setInt(1, id);
             ps.executeUpdate();
         } catch (SQLException e) {

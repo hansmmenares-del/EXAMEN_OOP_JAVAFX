@@ -16,4 +16,8 @@ public interface TrabajoDentalDAO
     int contarActivos() throws PersistenciaException;
     int contarActivosPorTipo(String tipo) throws PersistenciaException;
     int contarActivosPorClinica(int clinicaId) throws PersistenciaException;
+
+    void insertarTecnico(int trabajoId, int trabajadorId) throws PersistenciaException;
+    void actualizarTecnico(int trabajoId, int tecnicoActualId, int nuevoTecnicoId) throws PersistenciaException;
+    void eliminarTecnico(int trabajoId, int trabajadorId) throws PersistenciaException;
 }

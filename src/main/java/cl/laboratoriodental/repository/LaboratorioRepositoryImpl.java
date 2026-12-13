@@ -169,4 +169,59 @@ public class LaboratorioRepositoryImpl implements LaboratorioRepository {
     @Override public void insertarDentista(Dentista dentista, int idClinica) throws PersistenciaException {
         dentistaDAO.insertar(dentista, idClinica);
     }
+
+
+
+
+
+
+    @Override public void asignarTecnico(int trabajoId, int trabajadorId) throws PersistenciaException
+    {
+        TrabajoDental trabajo = trabajoDentalDAO.obtenerPorId(trabajoId);
+        Trabajador tecnico = trabajadorDAO.obtenerPorId(trabajadorId);
+        if (trabajo == null || tecnico == null) {
+            throw new PersistenciaException("No se encontró el trabajo o el trabajador seleccionado.");
+        }
+        trabajo.agregarTecnico(tecnico);
+        trabajoDentalDAO.insertarTecnico(trabajoId, trabajadorId);
+    }
+
+    @Override public void reemplazarTecnico(int trabajoId, int tecnicoActualId, int nuevoTecnicoId)
+        throws PersistenciaException
+    {
+        if (tecnicoActualId == nuevoTecnicoId) {
+            throw new PersistenciaException("Debe seleccionar un técnico diferente.");
+        }
+        TrabajoDental trabajo = trabajoDentalDAO.obtenerPorId(trabajoId);
+        Trabajador nuevoTecnico = trabajadorDAO.obtenerPorId(nuevoTecnicoId);
+        if (trabajo == null || nuevoTecnico == null) {
+            throw new PersistenciaException("No se encontró el trabajo o el trabajador seleccionado.");
+        }
+        Trabajador tecnicoActual = buscarTecnico(trabajo, tecnicoActualId);
+        trabajo.quitarTecnico(tecnicoActual);
+        trabajo.agregarTecnico(nuevoTecnico);
+        trabajoDentalDAO.actualizarTecnico(trabajoId, tecnicoActualId, nuevoTecnicoId);
+    }
+
+    @Override public void eliminarTecnico(int trabajoId, int trabajadorId) throws PersistenciaException
+    {
+        TrabajoDental trabajo = trabajoDentalDAO.obtenerPorId(trabajoId);
+        if (trabajo == null) {
+            throw new PersistenciaException("No se encontró el trabajo seleccionado.");
+        }
+        Trabajador tecnico = buscarTecnico(trabajo, trabajadorId);
+        trabajo.quitarTecnico(tecnico);
+        trabajoDentalDAO.eliminarTecnico(trabajoId, trabajadorId);
+    }
+
+    private Trabajador buscarTecnico(TrabajoDental trabajo, int trabajadorId)
+        throws PersistenciaException
+    {
+        for (Trabajador tecnico : trabajo.getTecnicos()) {
+            if (tecnico.getId() == trabajadorId) {
+                return tecnico;
+            }
+        }
+        throw new PersistenciaException("El técnico no está asignado a este trabajo.");
+    }
 }

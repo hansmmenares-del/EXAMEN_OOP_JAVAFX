@@ -96,7 +96,7 @@
     </TableView>
 
     <HBox spacing="8" alignment="CENTER_LEFT">
-        <Button text="Ver detalle" onAction="#onVerSeleccion"/>
+       <Button text="Ver info" onAction="#onVerSeleccion"/>
         <Button text="Editar" onAction="#onEditarSeleccion"/>
         <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
         <Button text="Eliminar" onAction="#onEliminarSeleccion"
@@ -109,6 +109,14 @@
                wrapText="true"
                maxWidth="Infinity"
                HBox.hgrow="ALWAYS"/>
+        
+        
+        
+        <Button text="Gestionar técnicos"
+        onAction="#onGestionarTecnicos"/>
+
+
+
     </HBox>
 
 </VBox>

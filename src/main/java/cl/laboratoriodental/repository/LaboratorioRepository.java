@@ -59,4 +59,9 @@ public interface LaboratorioRepository
     void actualizarTrabajo(TrabajoDental trabajo) throws PersistenciaException;
     void actualizarEstadoTrabajo(int id, EstadoTrabajo estado) throws PersistenciaException;
     void eliminarTrabajo(int id) throws PersistenciaException;
+
+// -------- TECNICOS DE TRABAJOS -------- //
+    void asignarTecnico(int trabajoId, int trabajadorId) throws PersistenciaException;
+    void reemplazarTecnico(int trabajoId, int tecnicoActualId, int nuevoTecnicoId) throws PersistenciaException;
+    void eliminarTecnico(int trabajoId, int trabajadorId) throws PersistenciaException;
 }

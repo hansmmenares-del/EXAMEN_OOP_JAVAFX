@@ -26,7 +26,7 @@ public class App extends Application
     
     @Override public void start(Stage stage) throws IOException
     {
-        scene = new Scene(loadFXML("/cl/laboratoriodental/primary"), 1120, 680);
+        scene = new Scene(loadFXML("/cl/laboratoriodental/view/primary"), 1120, 680);
         stage.setTitle("Sistema de Gestión de Trabajos - Laboratorio Dental");
         stage.setScene(scene);
         stage.show();

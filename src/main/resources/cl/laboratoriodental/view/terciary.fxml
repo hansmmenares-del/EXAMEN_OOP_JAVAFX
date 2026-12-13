@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.laboratoriodental.controller.TerciaryController"
+      spacing="12"
+      prefWidth="850"
+      prefHeight="650"
+      style="-fx-font-size: 13px; -fx-background-color: #f4f6f8;">
+
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Asignación de técnicos"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <Label text="Administre los técnicos responsables de cada trabajo dental."
+                   style="-fx-text-fill: #4b5563;"/>
+        </VBox>
+
+        <Button text="Cerrar" onAction="#onCerrar"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Trabajos registrados"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tablaTrabajos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo"
+                         text="Código"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="colPaciente"
+                         text="Paciente"
+                         prefWidth="280"/>
+
+            <TableColumn fx:id="colEstado"
+                         text="Estado"
+                         prefWidth="180"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+
+    <Label text="Técnicos asignados"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblCantidad"
+           text="Técnicos asignados: 0 / 3"
+           style="-fx-text-fill: #4b5563;"/>
+
+    <TableView fx:id="tablaTecnicos" prefHeight="140">
+        <columns>
+            <TableColumn fx:id="colNombreTecnico"
+                         text="Nombre del técnico"
+                         prefWidth="400"/>
+
+            <TableColumn fx:id="colFuncion"
+                         text="Función"
+                         prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+
+    <Label text="Seleccionar trabajador"
+           style="-fx-font-weight: bold;"/>
+
+    <ComboBox fx:id="cbTecnico"
+              prefWidth="350"
+              promptText="Seleccione un técnico"/>
+
+    <HBox spacing="10">
+        <Button text="Agregar"
+                onAction="#onAgregarTecnico"/>
+
+        <Button text="Reemplazar seleccionado"
+                onAction="#onReemplazarTecnico"/>
+
+        <Button text="Eliminar seleccionado"
+                onAction="#onEliminarTecnico"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje"
+           text="Seleccione un trabajo para administrar sus técnicos."
+           wrapText="true"
+           style="-fx-text-fill: #374151;"/>
+
+</VBox>
